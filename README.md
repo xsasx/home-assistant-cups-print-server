@@ -1,3 +1,7 @@
+[![CUPS Print Server — IT-FALK](docs/it-falk-banner.svg)](https://it-falk.de)
+
+[![IT-FALK](https://img.shields.io/badge/IT--FALK-Open%20Source-168AC4?style=flat-square)](https://it-falk.de)
+
 # CUPS Print Server for Home Assistant
 
 [![HACS Validation](https://github.com/xsasx/home-assistant-cups-print-server/actions/workflows/hacs.yml/badge.svg)](https://github.com/xsasx/home-assistant-cups-print-server/actions/workflows/hacs.yml)
