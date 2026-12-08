@@ -106,6 +106,7 @@ class CupsPowerManager:
 
     async def _process(self):
         if not self.coordinator.last_update_success:
+            self.idle_since = None
             return
 
         entity_id = self.switch_entity_id
@@ -120,6 +121,7 @@ class CupsPowerManager:
 
         queues = self.coordinator.data.get("queues", {})
         if not queues:
+            self.idle_since = None
             return
 
         # Never make power decisions using stale queue data.
