@@ -13,7 +13,7 @@ A custom Home Assistant integration for monitoring **CUPS print servers, printer
 
 Everything runs locally. No cloud service, SSH access or shell commands from Home Assistant are required.
 
-> **Status:** `0.1.0` stable release prepared; publication on GitHub Releases is pending.
+> **Status:** See GitHub Releases for published versions.
 
 ---
 
@@ -402,7 +402,7 @@ The integration supports printer and job monitoring as well as optional smart pl
 
 Automated regression tests cover IPP parsing and smart plug safety decisions. HACS validation and hassfest are also run through GitHub Actions.
 
-The Dell C2660dn test setup has been used to verify automatic power-on, successful print-job completion, and idle shutdown.
+The Dell C2660dn test setup has been used to verify automatic power-on, successful print-job completion, and idle shutdown. Repeated printing from Windows and iPhone with the printer initially powered off has also been successful in this setup.
 
 Other CUPS versions, printer drivers, print clients, and smart plug configurations may behave differently. Please report compatibility issues through the issue tracker.
 
