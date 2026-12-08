@@ -257,6 +257,9 @@ class CupsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     previous["data_fresh"] = False
 
                     data["queues"][queue] = previous
+                else:
+                    # Preserve failed newly discovered queues for power safety.
+                    data["queues"][queue] = {"data_fresh": False}
 
         if queues and successful_queues == 0:
             raise UpdateFailed(
