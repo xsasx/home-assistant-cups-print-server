@@ -167,12 +167,13 @@ class TestPowerSafety(unittest.IsolatedAsyncioTestCase):
         self.assert_no_power_action()
         self.assertIsNotNone(self.manager.idle_since)
 
-    async def test_unknown_queue_blocks_final_shutdown(self):
+    async def test_incomplete_discovery_blocks_final_shutdown(self):
         self.manager.idle_since = power.dt_util.utcnow() - timedelta(hours=1)
         self.coordinator._async_update_data.return_value = {
+            "incomplete_queues": True,
             "queues": {
                 "printer": {"data_fresh": True, "active_jobs": []},
-                "new_printer": {"data_fresh": False},
+                
             }
         }
         await self.manager._process()
