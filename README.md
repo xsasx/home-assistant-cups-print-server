@@ -13,7 +13,7 @@ A custom Home Assistant integration for monitoring **CUPS print servers, printer
 
 Everything runs locally. No cloud service, SSH access or shell commands from Home Assistant are required.
 
-> **Status:** `0.1.0` stable release prepared; publication on GitHub Releases is pending.
+> **Status:** See GitHub Releases for published versions.
 
 ---
 
@@ -311,6 +311,38 @@ Existing printer monitoring entities should remain available.
 
 ---
 
+## 🖥️ Printing from Windows 10 and 11
+
+To use automatic power-on, submit print jobs to the **CUPS server**, not directly to the physical printer.
+
+1. Ensure the printer queue is shared in CUPS and accessible from your Windows PC over TCP port 631.
+2. Open **Settings → Printers & scanners** (under Bluetooth & devices on Windows 11, or Devices on Windows 10).
+3. Select **Add device** (or **Add a printer or scanner**), then **Add manually** / **The printer that I want isn't listed**.
+4. Choose **Select a shared printer by name**, if available.
+5. Enter the CUPS queue URL, for example:
+
+   `http://192.168.1.100:631/printers/Dell_C2660dn`
+
+   Replace the example address and queue name with your actual CUPS server and queue. Use HTTPS if your server requires it.
+6. Follow the Windows prompts to select a compatible IPP or printer driver. Driver availability and setup dialogs depend on the Windows version and CUPS configuration.
+7. Print a test page.
+
+### Test automatic power-on
+
+- Configure the smart plug and enable automatic power-on in Home Assistant.
+- With the printer powered off, submit a test job to the Windows CUPS queue.
+- Verify that CUPS retains the job, Home Assistant turns on the smart plug, and printing completes after startup.
+
+If printing fails, check the CUPS queue, sharing permissions, Windows driver and CUPS retry policy. Do not expose port 631 directly to the internet.
+
+### Printing from iPhone or iPad
+
+If the CUPS queue is advertised through AirPrint/Bonjour and reachable from the device, select it in the iOS print dialog. Ensure you select the CUPS queue rather than the physical printer's own AirPrint service.
+
+The maintainer has successfully tested repeated Windows and iPhone print jobs with the Dell C2660dn initially powered off. The Windows setup steps above are general guidance; exact driver selection and dialogs may vary.
+
+---
+
 ## 🛠️ Manual installation
 
 Copy:
@@ -402,7 +434,7 @@ The integration supports printer and job monitoring as well as optional smart pl
 
 Automated regression tests cover IPP parsing and smart plug safety decisions. HACS validation and hassfest are also run through GitHub Actions.
 
-The Dell C2660dn test setup has been used to verify automatic power-on, successful print-job completion, and idle shutdown.
+The Dell C2660dn test setup has been used to verify automatic power-on, successful print-job completion, and idle shutdown. Repeated printing from Windows and iPhone with the printer initially powered off has also been successful in this setup.
 
 Other CUPS versions, printer drivers, print clients, and smart plug configurations may behave differently. Please report compatibility issues through the issue tracker.
 

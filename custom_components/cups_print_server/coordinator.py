@@ -178,7 +178,7 @@ class CupsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             else {}
         )
 
-        data: dict[str, Any] = {"queues": {}}
+        data: dict[str, Any] = {"queues": {}, "incomplete_queues": False}
         successful_queues = 0
 
         for queue in queues:
@@ -257,6 +257,9 @@ class CupsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     previous["data_fresh"] = False
 
                     data["queues"][queue] = previous
+                else:
+                    # Do not expose incomplete queue records to entities.
+                    data["incomplete_queues"] = True
 
         if queues and successful_queues == 0:
             raise UpdateFailed(

@@ -150,6 +150,36 @@ class TestPowerSafety(unittest.IsolatedAsyncioTestCase):
         await self.manager._process()
         self.assert_no_power_action()
 
+    async def test_empty_queues_reset_idle_timer(self):
+        self.manager.idle_since = power.dt_util.utcnow() - timedelta(hours=1)
+        self.coordinator.data = {"queues": {}}
+        await self.manager._process()
+        self.assert_no_power_action()
+        self.assertIsNone(self.manager.idle_since)
+
+    async def test_recovery_requires_new_idle_period(self):
+        self.manager.idle_since = power.dt_util.utcnow() - timedelta(hours=1)
+        self.coordinator.last_update_success = False
+        await self.manager._process()
+        self.assertIsNone(self.manager.idle_since)
+        self.coordinator.last_update_success = True
+        await self.manager._process()
+        self.assert_no_power_action()
+        self.assertIsNotNone(self.manager.idle_since)
+
+    async def test_incomplete_discovery_blocks_final_shutdown(self):
+        self.manager.idle_since = power.dt_util.utcnow() - timedelta(hours=1)
+        self.coordinator._async_update_data.return_value = {
+            "incomplete_queues": True,
+            "queues": {
+                "printer": {"data_fresh": True, "active_jobs": []},
+                
+            }
+        }
+        await self.manager._process()
+        self.assert_no_power_action()
+        self.assertIsNone(self.manager.idle_since)
+
     async def test_auto_off_disabled_prevents_shutdown(self):
         self.entry.options[const.CONF_AUTO_POWER_OFF] = False
         self.manager.idle_since = power.dt_util.utcnow() - timedelta(hours=1)
